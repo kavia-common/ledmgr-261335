@@ -476,26 +476,18 @@ void* command_line_prompt(void *ptr)
 
 static bool drop_root()
 {
-    bool ret = false,retval = false;
+    bool retval = false;
     cap_user appcaps = {{0, 0, 0, '\0', 0, 0, 0, '\0'}};
-    ret = isBlocklisted();
-    if(ret)
-    {
-        INFO("NonRoot feature is disabled\n");
-    }
-    else
-    {
-        INFO("NonRoot feature is enabled\n");
-         appcaps.caps = NULL;
-         appcaps.user_name = NULL;
-         if(init_capability() != NULL) {
-            if(drop_root_caps(&appcaps) != -1) {
-               if(update_process_caps(&appcaps) != -1) {
-                   read_capability(&appcaps);
-                   retval = true;
-               }
-            }
-         }
+    INFO("NonRoot feature is enabled\n");
+    appcaps.caps = NULL;
+    appcaps.user_name = NULL;
+    if(init_capability() != NULL) {
+       if(drop_root_caps(&appcaps) != -1) {
+          if(update_process_caps(&appcaps) != -1) {
+              read_capability(&appcaps);
+              retval = true;
+          }
+       }
     }
     return retval;
 }
